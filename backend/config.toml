@@ -1,0 +1,2 @@
+DbPath = "flight_agency.sqlite"
+LogFile = "app.log"
