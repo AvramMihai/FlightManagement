@@ -20,12 +20,10 @@ func NewPurchaseHandler(purchaseService *service.PurchaseService, logger *slog.L
 	}
 }
 
-// RegisterRoutes registers purchase-related routes on the given mux.
 func (h *PurchaseHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/purchases", h.CreatePurchase)
 }
 
-// PurchaseRequest is the JSON body for creating a purchase.
 type PurchaseRequest struct {
 	FlightID       int64  `json:"flightId"`
 	CustomerName   string `json:"customerName"`
@@ -34,7 +32,6 @@ type PurchaseRequest struct {
 	SeatsReserved  int    `json:"seatsReserved"`
 }
 
-// CreatePurchase handles ticket purchasing.
 func (h *PurchaseHandler) CreatePurchase(w http.ResponseWriter, r *http.Request) {
 	var req PurchaseRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {

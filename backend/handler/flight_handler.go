@@ -21,13 +21,11 @@ func NewFlightHandler(flightService *service.FlightService, logger *slog.Logger)
 	}
 }
 
-// RegisterRoutes registers flight-related routes on the given mux.
 func (h *FlightHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/flights", h.GetFlights)
 	mux.HandleFunc("GET /api/flights/search", h.SearchFlights)
 }
 
-// GetFlights returns all flights with available seats > 0.
 func (h *FlightHandler) GetFlights(w http.ResponseWriter, r *http.Request) {
 	flights, err := h.flightService.GetAvailableFlights()
 	if err != nil {
@@ -43,8 +41,6 @@ func (h *FlightHandler) GetFlights(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(flights)
 }
 
-// SearchFlights searches flights by destination and date.
-// Query params: destination (required), date (required, format: YYYY-MM-DD)
 func (h *FlightHandler) SearchFlights(w http.ResponseWriter, r *http.Request) {
 	destination := r.URL.Query().Get("destination")
 	dateStr := r.URL.Query().Get("date")

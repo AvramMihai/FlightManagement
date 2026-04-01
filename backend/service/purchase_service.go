@@ -55,7 +55,6 @@ func (s *PurchaseService) CreatePurchase(purchase *model.Purchase) error {
 		return fmt.Errorf("CreatePurchase: %w", err)
 	}
 
-	// Decrement available seats on the flight
 	newSeats := flight.AvailableSeats - purchase.SeatsReserved
 	if err := s.flightRepo.UpdateSeats(flight.ID, newSeats); err != nil {
 		return fmt.Errorf("CreatePurchase: could not update seats: %w", err)

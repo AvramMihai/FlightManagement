@@ -7,6 +7,8 @@ import (
 	"time"
 )
 
+//TODO error handling
+
 type FlightService struct {
 	purchaseRepo repository.PurchaseRepository
 	flightRepo   repository.FlightRepository
@@ -37,7 +39,6 @@ func (s *FlightService) GetAllFlights() ([]model.Flight, error) {
 	return flights, nil
 }
 
-// GetAvailableFlights returns only flights with AvailableSeats > 0.
 func (s *FlightService) GetAvailableFlights() ([]model.Flight, error) {
 	flights, err := s.flightRepo.GetAll()
 	if err != nil {

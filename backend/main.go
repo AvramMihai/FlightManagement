@@ -110,28 +110,22 @@ func main() {
 
 	logger := slog.New(slog.NewTextHandler(logFile, &slog.HandlerOptions{Level: slog.LevelInfo}))
 
-	// Initialize DB schema and seed data
 	initDB(db)
 	seedData(db, logger)
 
-	// Repositories
 	flightRepo := sqlite.NewFlightRepository(db, logger)
 	purchaseRepo := sqlite.NewPurchaseRepository(db, logger)
 
-	// Services
 	flightService := service.NewFlightService(flightRepo, purchaseRepo, logger)
 	purchaseService := service.NewPurchaseService(purchaseRepo, flightRepo, logger)
 
-	// Handlers
 	flightHandler := handler.NewFlightHandler(flightService, logger)
 	purchaseHandler := handler.NewPurchaseHandler(purchaseService, logger)
 
-	// Routes
 	mux := http.NewServeMux()
 	flightHandler.RegisterRoutes(mux)
 	purchaseHandler.RegisterRoutes(mux)
 
-	// Apply middleware
 	wrapped := handler.CORS(handler.JSON(mux))
 
 	addr := fmt.Sprintf(":%s", conf.Port)

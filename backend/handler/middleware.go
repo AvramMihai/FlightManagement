@@ -2,7 +2,6 @@ package handler
 
 import "net/http"
 
-// CORS wraps a handler with CORS headers so the frontend can connect.
 func CORS(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
@@ -18,7 +17,6 @@ func CORS(next http.Handler) http.Handler {
 	})
 }
 
-// JSON sets the Content-Type header to application/json for all responses.
 func JSON(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
